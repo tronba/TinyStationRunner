@@ -10,6 +10,8 @@
   "scripts": {
     "dev:server": "npm run dev --workspace @tinystationrunner/server",
     "dev:web": "npm run dev --workspace @tinystationrunner/web",
+    "db:migrate:server": "npm run db:migrate --workspace @tinystationrunner/server",
+    "db:seed:server": "npm run db:seed --workspace @tinystationrunner/server",
     "build": "npm run build --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present"

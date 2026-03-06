@@ -1,6 +1,6 @@
 import type { FastifyPluginAsync } from 'fastify';
 import { z } from 'zod';
-import { authenticateUser } from '../services/mockStationService.js';
+import { authenticateUser } from '../services/stationService.js';
 
 const loginSchema = z.object({
   username: z.string().min(1),
@@ -10,7 +10,7 @@ const loginSchema = z.object({
 export const authRoutes: FastifyPluginAsync = async (app) => {
   app.post('/auth/login', async (request, reply) => {
     const payload = loginSchema.parse(request.body ?? {});
-    const user = authenticateUser(payload.username, payload.password);
+    const user = await authenticateUser(payload.username, payload.password);
 
     if (!user) {
       return reply.code(401).send({

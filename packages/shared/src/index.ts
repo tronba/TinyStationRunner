@@ -37,6 +37,11 @@ export const systemWarningSchema = z.object({
 });
 export type SystemWarning = z.infer<typeof systemWarningSchema>;
 
+export const warningActionSchema = z.object({
+  state: z.enum(['acknowledged', 'resolved', 'suppressed']),
+});
+export type WarningAction = z.infer<typeof warningActionSchema>;
+
 export const heartbeatSchema = z.object({
   component: z.string(),
   status: z.enum(['healthy', 'degraded', 'down']),
@@ -45,6 +50,12 @@ export const heartbeatSchema = z.object({
 });
 export type Heartbeat = z.infer<typeof heartbeatSchema>;
 
+export const heartbeatUpdateSchema = z.object({
+  status: z.enum(['healthy', 'degraded', 'down']),
+  detail: z.string().optional(),
+});
+export type HeartbeatUpdate = z.infer<typeof heartbeatUpdateSchema>;
+
 export const streamInfoSchema = z.object({
   mode: z.enum(['offline', 'local', 'relay']),
   viewerUrl: z.string(),
@@ -52,6 +63,33 @@ export const streamInfoSchema = z.object({
   isLive: z.boolean(),
 });
 export type StreamInfo = z.infer<typeof streamInfoSchema>;
+
+export const playoutStateSchema = z.object({
+  currentItem: z.string().min(1),
+  nextItem: z.string().min(1),
+  isLive: z.boolean(),
+  updatedAt: z.string(),
+});
+export type PlayoutState = z.infer<typeof playoutStateSchema>;
+
+export const updatePlayoutStateSchema = z.object({
+  currentItem: z.string().min(1),
+  nextItem: z.string().min(1),
+  isLive: z.boolean(),
+});
+export type UpdatePlayoutState = z.infer<typeof updatePlayoutStateSchema>;
+
+export const stationSettingsSchema = z.object({
+  stationName: z.string().min(1),
+  timezone: z.string().min(1),
+  outputMode: z.enum(['offline', 'local', 'relay']),
+  viewerUrl: z.string().min(1),
+  previewUrl: z.string().min(1),
+});
+export type StationSettings = z.infer<typeof stationSettingsSchema>;
+
+export const updateStationSettingsSchema = stationSettingsSchema;
+export type UpdateStationSettings = z.infer<typeof updateStationSettingsSchema>;
 
 export const stationStatusSchema = z.object({
   stationName: z.string(),

@@ -1,4 +1,5 @@
-import { ChangeEvent, FormEvent, useState } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 export function LoginPage() {
@@ -83,7 +84,7 @@ export function LoginPage() {
           </div>
         </form>
 
-        <p className="muted">Phase 0 demo account: `admin` / `admin`</p>
+        <p className="muted">Phase 0 demo account: admin / admin</p>
       </div>
     </main>
   );

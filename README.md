@@ -17,9 +17,11 @@ TinyStationRunner is a lightweight, self-hosted playout and live-switching syste
 
 ## Current scaffold status
 - repository structure and starter code have been created
-- dependencies were not installed on this machine
-- runtime/build validation was not performed on this machine
-- intended next validation target is a later dev machine, VM, or Raspberry Pi environment
+- Linux VM bootstrap has been verified on Ubuntu
+- workspace dependencies install successfully on the VM
+- Prisma migration + seed flow succeeds on the VM
+- SQLite-backed login now works with a seeded admin account
+- station settings, warnings, and heartbeat placeholders now load through Prisma
 
 ## Linux VM testing
 - quick start: [docs/deployment/linux-vm-quickstart.md](docs/deployment/linux-vm-quickstart.md)
@@ -28,7 +30,8 @@ TinyStationRunner is a lightweight, self-hosted playout and live-switching syste
 - bootstrap script: [scripts/bootstrap-ubuntu-vm.sh](scripts/bootstrap-ubuntu-vm.sh)
 
 ## Next steps
-1. Install dependencies with `npm install`
-2. Generate Prisma client from `apps/server/prisma/schema.prisma`
-3. Start the API and web apps
-4. Implement real auth, storage, and playout services
+1. Run `bash scripts/bootstrap-ubuntu-vm.sh` on a fresh Ubuntu VM if Node.js and system packages are missing
+2. Copy `apps/server/.env.example` to `apps/server/.env` when custom local settings are needed
+3. Run `npm run db:migrate:server` to create the SQLite database, apply migrations, and seed the first admin user
+4. Start the API with `npm run dev:server` and the web app with `npm run dev:web`
+5. Sign in with the seeded admin account `admin` / `admin`
