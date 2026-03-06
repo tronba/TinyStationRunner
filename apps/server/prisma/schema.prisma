@@ -73,3 +73,11 @@ model Heartbeat {
   detail     String?
   checkedAt  DateTime @default(now())
 }
+
+model PlayoutState {
+  id          String   @id @default(cuid())
+  currentItem String
+  nextItem    String
+  isLive      Boolean  @default(false)
+  updatedAt   DateTime @updatedAt
+}

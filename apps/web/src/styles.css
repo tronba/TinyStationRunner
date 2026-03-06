@@ -20,8 +20,14 @@ a {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
+}
+
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
 }
 
 button {
@@ -135,6 +141,16 @@ button {
   gap: 8px;
 }
 
+.form-grid {
+  align-items: end;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .kpi {
   display: grid;
   gap: 6px;
@@ -208,4 +224,10 @@ button {
 
 .error {
   color: #fecaca;
+}
+
+.success-message {
+  color: #86efac;
+  margin: 0;
+  align-self: center;
 }

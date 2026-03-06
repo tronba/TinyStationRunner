@@ -71,8 +71,8 @@ After provisioning:
 
 1. copy the server env file
    - `cp apps/server/.env.example apps/server/.env`
-2. generate Prisma client
-   - `npm run prisma:generate --workspace @tinystationrunner/server`
+2. create the SQLite database, apply migrations, and seed the first admin user
+   - `npm run db:migrate:server`
 3. start the server
    - `npm run dev:server`
 4. start the web app in another terminal
@@ -81,7 +81,7 @@ After provisioning:
    - username: `admin`
    - password: `admin`
 
-The current scaffold has been validated far enough to confirm that the VM bootstrap script installs Node.js 22, installs workspace dependencies, and Prisma client generation succeeds on Ubuntu.
+The current scaffold has been validated far enough to confirm that the VM bootstrap script installs Node.js 22, installs workspace dependencies, and the Prisma migration + seed flow succeeds on Ubuntu.
 
 ## Expected local URLs
 
