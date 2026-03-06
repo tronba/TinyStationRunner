@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  SCHEDULER
+  ENGINEER
+  VIEWER
+}
+
+enum WarningSeverity {
+  INFO
+  WARNING
+  CRITICAL
+}
+
+enum WarningState {
+  OPEN
+  ACKNOWLEDGED
+  RESOLVED
+  SUPPRESSED
+}
+
+model User {
+  id           String    @id @default(cuid())
+  username     String    @unique
+  passwordHash String
+  role         UserRole
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  sessions     Session[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model StationSettings {
+  id           String   @id @default(cuid())
+  stationName  String
+  timezone     String
+  outputMode   String
+  viewerUrl    String
+  previewUrl   String
+  updatedAt    DateTime @updatedAt
+}
+
+model SystemWarning {
+  id         String          @id @default(cuid())
+  code       String
+  source     String
+  severity   WarningSeverity
+  state      WarningState
+  message    String
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+}
+
+model Heartbeat {
+  id         String   @id @default(cuid())
+  component  String
+  status     String
+  detail     String?
+  checkedAt  DateTime @default(now())
+}
