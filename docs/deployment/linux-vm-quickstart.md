@@ -77,6 +77,11 @@ After provisioning:
    - `npm run dev:server`
 4. start the web app in another terminal
    - `npm run dev:web`
+5. sign in with the demo credentials
+   - username: `admin`
+   - password: `admin`
+
+The current scaffold has been validated far enough to confirm that the VM bootstrap script installs Node.js 22, installs workspace dependencies, and Prisma client generation succeeds on Ubuntu.
 
 ## Expected local URLs
 
